@@ -9,6 +9,8 @@ Aplikacija je namenjena preglednemu spremljanju osebnih izdatkov in boljšemu ra
 
 [Uporabniške zgodbe](docs/UZ/Zgodbe.md)
 
+[Uporabniške zgodbe – nove funkcionalnosti](docs/user-stories_v2.md)
+
 ---
 
 ## 2. Uporabljene tehnologije
@@ -372,9 +374,9 @@ Pravilnost in popolnost evidence sta odvisni od uporabnikovih vnosov. Aplikacija
 
 **Ključne metode:**
 - `nastaviZnesek(znesek)` – nastavi oziroma spremeni višino mesečnega proračuna. Znesek mora biti večji od nič.
-- `opozorilo()` – predstavlja načrtovano opozarjanje uporabnika glede preseganja nastavljenega proračuna.
+- `opozorilo()` – predstavlja opozarjanje ob preseženem proračunu.
 
-*V kodi:* `MesecniProracun.java` (podatki), `MesecniProracunService.java` (pridobivanje in shranjevanje), `MesecniProracunController.java` in `MesecniProracun.jsx` (obrazec). Opozorila še niso implementirana.
+*V kodi:* `MesecniProracun.java` (podatki), `MesecniProracunService.java` (pridobivanje in shranjevanje in izračun porabe), `MesecniProracunController.java` (obravnava zahtev), `StanjeProracunaDto.java` (prenos rezultatov) in `MesecniProracun.jsx` (obrazec, pregled porabe in opozorila).
 
 #### Uporabnik
 **Vloga:** Predstavlja uporabnika aplikacije, ki spremlja svoje stroške in določa mesečne proračune. Z njim so povezani njegovi stroški, proračuni ter dostop do statistike in izvoza podatkov.
