@@ -7,4 +7,8 @@ import java.util.List;
 
 public interface PonavljajociStrosekRepository extends JpaRepository<PonavljajociStrosek, Long> {
     List<PonavljajociStrosek> findByAktivenTrueAndNaslednjiDatumLessThanEqual(LocalDate datum);
+
+    List<PonavljajociStrosek> findByKategorijaIgnoreCase(String kategorija);
+
+    long countByKategorijaIgnoreCase(String kategorija);
 }

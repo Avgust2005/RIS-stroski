@@ -350,6 +350,16 @@ Pravilnost in popolnost evidence sta odvisni od uporabnikovih vnosov. Aplikacija
 
 *V kodi:* `Strosek.java`, `StrosekService.java`, `StrosekController.java`.
 
+#### Kategorija
+**Vloga:** Predstavlja kategorijo stroška (npr. Hrana, Prevoz). Uporabnik lahko kategorije dodaja, preimenuje in briše, pri vnosu stroška pa kategorijo izbere iz seznama obstoječih kategorij.
+
+**Ključne metode:**
+- `dodaj(ime)` – doda novo kategorijo. Ime je obvezno in ne sme biti enako imenu obstoječe kategorije.
+- `preimenuj(novoIme)` – spremeni ime kategorije. Novo ime dobijo tudi vsi stroški in naročnine s to kategorijo.
+- `izbrisi()` – izbriše kategorijo, vendar samo, če je ne uporablja noben strošek ali naročnina.
+
+*V kodi:* `Kategorija.java`, `KategorijaRepository.java`, `KategorijaService.java`, `KategorijaController.java`, `Kategorije.jsx` (upravljanje) in `IzbiraKategorije.jsx` (spustni meni).
+
 #### Statistika
 **Vloga:** Za izbrani mesec in leto izračuna, koliko je uporabnik porabil, in porabo prikaže v dveh grafih. Uporabniku pomaga ugotoviti, kdaj in za kaj porabi največ denarja.
 
@@ -412,4 +422,5 @@ Pravilnost in popolnost evidence sta odvisni od uporabnikovih vnosov. Aplikacija
 - **Dedovanje** (polna črta s praznim trikotnikom): `Administrator` je posebna vrsta `Uporabnika`. Ima vse njegove atribute in metode, poleg tega pa lahko upravlja uporabnike.
 - **Kompozicija** (polna črta s polnim rombom pri uporabniku): `Uporabnik` ima nič ali več stroškov (`0..*`) in nič ali več mesečnih proračunov (`0..*`). Stroški in proračuni brez uporabnika ne obstajajo; če uporabnika izbrišemo, se izbrišejo tudi oni.
 - **Asociacija** (polna črta): `Uporabnik` pregleduje `Statistiko` in izvaža stroške prek razreda `Izvoz`.
+- **Asociacija** (polna črta): Vsak `Strosek` pripada natanko eni `Kategoriji` (`1`), ena kategorija pa ima lahko nič ali več stroškov (`0..*`).
 - **Odvisnost** (črtkana črta s puščico): `Prijava` uporabi podatke `Uporabnika` za preverjanje prijave. `Statistika` in `Izvoz` uporabljata podatke iz razreda `Strosek`, vendar stroškov ne hranita.

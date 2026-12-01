@@ -5,6 +5,8 @@ import jsPDF from 'jspdf';
 import autoTable from "jspdf-autotable";
 import Statistika from './Statistika';
 import PonavljajociStroski from './PonavljajociStroski';
+import Kategorije from './Kategorije';
+import IzbiraKategorije from './IzbiraKategorije';
 
 function App() {
   const [stroski, setStroski] = useState([]);
@@ -195,9 +197,24 @@ function App() {
           >
             Ponavljajoči stroški (Naročnine)
           </button>
+          <button
+              onClick={() => setAktivniZavihek('kategorije')}
+              style={{
+                padding: '8px 16px',
+                cursor: 'pointer',
+                backgroundColor: aktivniZavihek === 'kategorije' ? '#007bff' : '#e9ecef',
+                color: aktivniZavihek === 'kategorije' ? 'white' : 'black',
+                border: 'none',
+                borderRadius: '4px'
+              }}
+          >
+            Kategorije
+          </button>
         </div>
 
-        {aktivniZavihek === 'narocnine' ? (
+        {aktivniZavihek === 'kategorije' ? (
+            <Kategorije onSpremembe={fetchStroski} />
+        ) : aktivniZavihek === 'narocnine' ? (
             <PonavljajociStroski onStroskiGenerirani={fetchStroski} />
         ) : (
             <div>
@@ -215,7 +232,7 @@ function App() {
               <form onSubmit={handleSubmit} style={{ marginBottom: '20px', display: 'flex', gap: '10px' }}>
                 <input name="naziv" value={form.naziv} onChange={handleInputChange} placeholder="Naziv" required />
                 <input name="znesek" type="number" step="0.01" value={form.znesek} onChange={handleInputChange} placeholder="Znesek (€)" required />
-                <input name="kategorija" value={form.kategorija} onChange={handleInputChange} placeholder="Kategorija (npr. Hrana)" required />
+                <IzbiraKategorije value={form.kategorija} onChange={handleInputChange} />
                 <input name="datum" type="date" value={form.datum} onChange={handleInputChange} required />
                 <button type="submit" style={{ cursor: 'pointer', padding: '5px 15px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px' }}>
                   {editId ? 'Posodobi' : 'Dodaj'}
