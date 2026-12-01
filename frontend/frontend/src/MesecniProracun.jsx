@@ -2,7 +2,14 @@ import { useState, useEffect } from 'react';
 
 const API_URL = 'http://localhost:8080/api/proracuni';
 
-function MesecniProracun() {
+function oblikujZnesek(znesek) {
+    return Number(znesek).toLocaleString('sl-SI', {
+        style: 'currency',
+        currency: 'EUR'
+    });
+}
+
+function MesecniProracun({ stroski }) {
 const danes = new Date();
 const leto = danes.getFullYear();
 const mesec = String(danes.getMonth() + 1).padStart(2, '0');
@@ -14,6 +21,10 @@ const [sporocilo, setSporocilo] = useState('');
 const [nalozenoObdobje, setNalozenoObdobje] = useState('');
 
 const [shranjevanje, setShranjevanje] = useState(false);
+
+const [stanje, setStanje] = useState(null);
+const [napakaStanja, setNapakaStanja] = useState('');
+const [osvezitevStanja, setOsvezitevStanja] = useState(0);
 
 useEffect(() => {
     let prezriOdgovor = false;
@@ -69,6 +80,46 @@ useEffect(() => {
     };
 }, [obdobje]);
 
+useEffect(() => {
+    let prezriOdgovor = false;
+
+    setStanje(null);
+    setNapakaStanja('');
+
+    if (!/^[0-9]{4}-(0[1-9]|1[0-2])$/.test(obdobje) || obdobje.startsWith('0000')) {
+        setNapakaStanja('Izberi veljavno leto in mesec.');
+        return;
+    }
+
+    async function naloziStanje() {
+        const [izbranoLeto, izbraniMesec] = obdobje.split('-');
+
+        try {
+            const odgovor = await fetch(`${API_URL}/${izbranoLeto}/${izbraniMesec}/stanje`);
+
+            if (!odgovor.ok) {
+                throw new Error('Napaka pri pridobivanju stanja.');
+            }
+
+            const podatki = await odgovor.json();
+
+            if (!prezriOdgovor) {
+                setStanje(podatki);
+            }
+        } catch {
+            if (!prezriOdgovor) {
+                setNapakaStanja('Podatkov o porabi ni mogoče naložiti.');
+            }
+        }
+    }
+
+    naloziStanje();
+
+    return () => {
+        prezriOdgovor = true;
+    };
+}, [obdobje, stroski, osvezitevStanja]);
+
 async function shraniProracun(dogodek) {
     dogodek.preventDefault();
 
@@ -110,6 +161,7 @@ async function shraniProracun(dogodek) {
     }
 
     setZnesek(String(podatki.znesek));
+    setOsvezitevStanja(trenutna => trenutna + 1);
     setSporocilo(
         `Proračun za ${obdobje} je uspešno shranjen: ${Number(podatki.znesek).toFixed(2)} €.`
     );
@@ -171,6 +223,55 @@ return (
         <p role="status" style={{ marginTop: '12px' }}>
             {sporocilo}
         </p>
+        {napakaStanja && (
+            <p role="alert">{napakaStanja}</p>
+        )}
+
+        {!napakaStanja && !stanje && (
+            <p>Nalaganje podatkov o porabi...</p>
+        )}
+
+        {!napakaStanja && stanje && (
+            <div>
+                <p>Poraba: <strong>{oblikujZnesek(stanje.poraba)}</strong></p>
+
+                {stanje.proracun === null ? (
+                    <p>Za izbrano obdobje proračun še ni nastavljen.</p>
+                ) : (
+                    <>
+                        <p>
+                            Shranjeni proračun: {oblikujZnesek(stanje.proracun)}
+                        </p>
+
+                        {stanje.presezen ? (
+                            <p
+                                role="alert"
+                                style={{
+                                    color: '#b00020',
+                                    backgroundColor: '#ffe6e6',
+                                    padding: '10px'
+                                }}
+                            >
+                                Mesečni proračun je presežen za{' '}
+                                <strong>
+                                    {oblikujZnesek(Math.abs(stanje.preostanek))}
+                                </strong>!
+                            </p>
+                        ) : (
+                            <p>
+                                Preostanek: <strong>
+                                    {oblikujZnesek(stanje.preostanek)}
+                                </strong>
+                            </p>
+                        )}
+
+                        {stanje.preostanek === 0 && (
+                            <p>Mesečni proračun je v celoti porabljen.</p>
+                        )}
+                    </>
+                )}
+            </div>
+        )}
     </section>
 );
 }

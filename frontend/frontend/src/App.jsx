@@ -166,7 +166,7 @@ function App() {
           {prikaziStatistiko ? 'Skrij statistiko' : 'Pokaži statistiko'}
         </button>
         {prikaziStatistiko && <Statistika stroski={stroski} />}
-        <MesecniProracun />
+        <MesecniProracun stroski={stroski} />
 
         {/* Obrazec za vnos in urejanje */}
         <form onSubmit={handleSubmit} style={{ marginBottom: '20px', display: 'flex', gap: '10px' }}>
