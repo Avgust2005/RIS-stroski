@@ -5,6 +5,7 @@ import jsPDF from 'jspdf';
 import autoTable from "jspdf-autotable";
 import Statistika from './Statistika';
 import PonavljajociStroski from './PonavljajociStroski';
+import Kategorije from './Kategorije';
 
 function App() {
   const [stroski, setStroski] = useState([]);
@@ -195,9 +196,24 @@ function App() {
           >
             Ponavljajoči stroški (Naročnine)
           </button>
+          <button
+              onClick={() => setAktivniZavihek('kategorije')}
+              style={{
+                padding: '8px 16px',
+                cursor: 'pointer',
+                backgroundColor: aktivniZavihek === 'kategorije' ? '#007bff' : '#e9ecef',
+                color: aktivniZavihek === 'kategorije' ? 'white' : 'black',
+                border: 'none',
+                borderRadius: '4px'
+              }}
+          >
+            Kategorije
+          </button>
         </div>
 
-        {aktivniZavihek === 'narocnine' ? (
+        {aktivniZavihek === 'kategorije' ? (
+            <Kategorije onSpremembe={fetchStroski} />
+        ) : aktivniZavihek === 'narocnine' ? (
             <PonavljajociStroski onStroskiGenerirani={fetchStroski} />
         ) : (
             <div>
