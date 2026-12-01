@@ -8,6 +8,7 @@ Ta repozitorij vsebuje celotno kodo za spletno aplikacijo za spremljanje osebnih
 Aplikacija je namenjena preglednemu spremljanju osebnih izdatkov in boljšemu razumevanju vsakodnevne porabe. Poudarek je na preprosti uporabi in jasni predstavitvi podatkov, ki uporabniku pomagata ohranjati pregled nad njegovimi stroški.
 
 [Uporabniške zgodbe](docs/UZ/Zgodbe.md)
+[Uporabniške zgodbe – nove funkcionalnosti](docs/user-stories_v2.md)
 
 ---
 
