@@ -11,7 +11,7 @@ Kot uporabnik aplikacije za spremljanje stroškov želim ustvariti predloge za p
 
 **Ocenjena zahtevnost naloge:** 4 / 5
 
-**Povezava do GitHub Issue:** ?
+**Povezava do GitHub Issue:** https://github.com/Avgust2005/RIS-stroski/issues/26
 
 ---
 
