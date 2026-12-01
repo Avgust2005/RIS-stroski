@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import IzbiraKategorije from './IzbiraKategorije';
 
 function PonavljajociStroski({ onStroskiGenerirani }) {
     const [seznam, setSeznam] = useState([]);
@@ -114,7 +115,7 @@ function PonavljajociStroski({ onStroskiGenerirani }) {
             <form onSubmit={handleSubmit} style={{ marginBottom: '20px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <input name="naziv" value={form.naziv} onChange={handleChange} placeholder="Naziv (npr. Spotify)" required />
                 <input name="znesek" type="number" step="0.01" value={form.znesek} onChange={handleChange} placeholder="Znesek (€)" required />
-                <input name="kategorija" value={form.kategorija} onChange={handleChange} placeholder="Kategorija" required />
+                <IzbiraKategorije value={form.kategorija} onChange={handleChange} />
                 <select name="pogostost" value={form.pogostost} onChange={handleChange}>
                     <option value="MESECNO">Mesečno</option>
                     <option value="TEDENSKO">Tedensko</option>
