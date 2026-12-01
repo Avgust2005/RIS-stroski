@@ -9,7 +9,7 @@ Aplikacija je namenjena preglednemu spremljanju osebnih izdatkov in boljšemu ra
 
 [Uporabniške zgodbe](docs/UZ/Zgodbe.md)
 
-[Uporabniške zgodbe – nove funkcionalnosti](docs/user-stories_v2.md)
+[Uporabniške zgodbe – nove funkcionalnosti](docs/UZ/Zgodbe2.md)
 
 ---
 
