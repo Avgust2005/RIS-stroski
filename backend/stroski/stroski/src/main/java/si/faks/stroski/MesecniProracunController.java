@@ -33,6 +33,16 @@ public class MesecniProracunController {
         return ResponseEntity.ok(proracun);
     }
 
+    @GetMapping("/{leto}/{mesec}/stanje")
+    public ResponseEntity<StanjeProracunaDto> pridobiStanje(
+            @PathVariable Integer leto,
+            @PathVariable Integer mesec) {
+
+        preveriObdobje(leto, mesec);
+
+        return ResponseEntity.ok(proracunService.pridobiStanje(leto, mesec));
+    }
+
     @PutMapping("/{leto}/{mesec}")
     public ResponseEntity<MesecniProracun> shrani(@PathVariable Integer leto, @PathVariable Integer mesec,
         @Valid @RequestBody MesecniProracunZahteva zahteva) {
