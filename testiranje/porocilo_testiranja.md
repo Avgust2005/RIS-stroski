@@ -5,7 +5,7 @@
 | Član | Funkcionalnost | Testni razred |
 |---|---|---|
 | Mark | Upravljanje kategorij (UZ-5) | `KategorijaServiceTest.java` |
-| Rok | Ponavljajoči se stroški (UZ-6) | *(dopolni Rok)* |
+| Rok | Ponavljajoči se stroški (UZ-6) | `PonavljajociStrosekServiceTest.java` |
 | Vid | Mesečni proračun (UZ-1) in opozorila (UZ-4) | `MesecniProracunServiceTest.java` |
 
 Vsi unit testi so v mapi `backend/stroski/stroski/src/test/java/si/faks/stroski/`.
@@ -37,7 +37,20 @@ Testi so pomembni, ker varujejo pravila iz sprejemnih kriterijev UZ-5: ni prazni
 ---
 
 ## Rok – Ponavljajoči se stroški (UZ-6)
-*(dopolni Rok: opis testov, tabela, rezultat)*
+Datoteka: `PonavljajociStrosekServiceTest.java`
+
+Testi preverjajo poslovno logiko razreda `PonavljajociStrosekService`. Repozitorija nadomestimo z Mockito mock objekti (`@Mock`, `@InjectMocks`), pred vsakim testom pa z anotacijo `@BeforeEach` pripravimo vzorčno naročnino, zato testi ne potrebujejo podatkovne baze.
+
+| Test | Kaj preverja | Tip |
+|---|---|---|
+| `dodaj_veljavenStrosek_shraniNarocnino` | Veljavno naročnino označi kot aktivno in jo shrani v repozitorij. | pozitiven |
+| `dodaj_negativenZnesek_vrzeNapako` | Ob negativnem znesku sproži `IllegalArgumentException` in zapisa ne shrani. | negativen |
+| `preklopiStatus_neobstojecId_vrzeNapako` | Pri preklopu statusa za neobstoječ ID sproži `RuntimeException`. | negativen |
+| `obdelajZapadleStroske_zapadlaNarocnina_ustvariStrosek` | Za zapadlo naročnino zapiše nov strošek in premakne datum naslednjega plačila za 1 mesec naprej. | pozitiven |
+
+Testi so pomembni, ker preverjajo pravilno validacijo vnosov, ravnanje z neobstoječimi zapisi ter točno samodejno beleženje zapadlih stroškov.
+
+**Rezultat:** vsi 4 testi so uspešni, napak v kodi niso odkrili.
 
 ---
 
@@ -64,9 +77,10 @@ Testi so pomembni, ker preverjajo pravilno nastavitev in spremembo proračuna, i
 | Član | Število testov | Uspešni | Odkrite napake |
 |---|---|---|---|
 | Mark | 5 | 5 | 0 |
-| Rok | *(dopolni)* | *(dopolni)* | *(dopolni)* |
+| Rok | 4 | 4 | 0 |
 | Vid | 4 | 4 | 0 |
 
 **Mark (UZ-5):** Vseh 5 testov je bilo uspešnih že ob prvem zagonu. Testi niso odkrili napak v logiki `KategorijaService`, potrdili pa so, da servis pravilno vrne napake 400 in 409 ter da se kategorija v teh primerih ne shrani in ne izbriše. Testi so tudi zaščita za prihodnje spremembe: če bi kdo pomotoma odstranil preverjanje praznega ali podvojenega imena, bi testi to takoj zaznali.
 
-*(Rok in Vid: vsak dodajta svojo vrstico v tabelo in odstavek s svojimi ugotovitvami. Če je test odkril napako, napišita, kakšna je bila napaka in kako sta jo popravila.)*
+**Rok (UZ-6):** Vsi 4 unit testi v razredu `PonavljajociStrosekServiceTest` so bili uspešni. Testi so potrdili, da servis pravilno shrani veljavno naročnino, zavrne negativen znesek, ustrezno obravnava neobstoječ ID ter samodejno zapiše zapadel strošek in premakne datum naslednjega plačila naprej. Napak v kodi testi niso odkrili.
+
