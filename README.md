@@ -433,3 +433,5 @@ Dodana je mapa `testiranje/` s poročilom o testiranju (`porocilo_testiranja.md`
 Unit testi so v mapi `backend/stroski/stroski/src/test/java/si/faks/stroski/`.
 Zaženemo jih v IntelliJ (desni klik na testni razred → Run) ali z ukazom `./mvnw test` v mapi `backend/stroski/stroski`.
 Unit testi (npr. `KategorijaServiceTest`) ne potrebujejo baze, ker uporabljajo Mockito. Privzeti test `StroskiApplicationTests` zažene celotno aplikacijo, zato mora biti PostgreSQL zagnan.
+Razred `MesecniProracunServiceTest` vsebuje 4 unit teste za nastavitev in spremembo mesečnega proračuna, izračun preseganja ter neveljaven mesec.
+Opisi testov, odgovorni člani in rezultati so navedeni v [poročilu o testiranju](testiranje/porocilo_testiranja.md).
