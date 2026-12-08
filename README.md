@@ -55,6 +55,9 @@ RIS/
 │   ├── package.json                 # Seznam Node.js odvisnosti
 │   └── vite.config.js               # Konfiguracija Vite strežnika
 │
+├── testiranje/
+│   └── porocilo_testiranja.md       # Poročilo o unit testiranju
+│
 └── README.md                        # Glavna dokumentacija projekta
 ```
 
@@ -424,3 +427,9 @@ Pravilnost in popolnost evidence sta odvisni od uporabnikovih vnosov. Aplikacija
 - **Asociacija** (polna črta): `Uporabnik` pregleduje `Statistiko` in izvaža stroške prek razreda `Izvoz`.
 - **Asociacija** (polna črta): Vsak `Strosek` pripada natanko eni `Kategoriji` (`1`), ena kategorija pa ima lahko nič ali več stroškov (`0..*`).
 - **Odvisnost** (črtkana črta s puščico): `Prijava` uporabi podatke `Uporabnika` za preverjanje prijave. `Statistika` in `Izvoz` uporabljata podatke iz razreda `Strosek`, vendar stroškov ne hranita.
+
+## 11. Testiranje
+Dodana je mapa `testiranje/` s poročilom o testiranju (`porocilo_testiranja.md`).
+Unit testi so v mapi `backend/stroski/stroski/src/test/java/si/faks/stroski/`.
+Zaženemo jih v IntelliJ (desni klik na testni razred → Run) ali z ukazom `./mvnw test` v mapi `backend/stroski/stroski`.
+Unit testi (npr. `KategorijaServiceTest`) ne potrebujejo baze, ker uporabljajo Mockito. Privzeti test `StroskiApplicationTests` zažene celotno aplikacijo, zato mora biti PostgreSQL zagnan.
