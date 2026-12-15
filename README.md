@@ -428,6 +428,8 @@ Pravilnost in popolnost evidence sta odvisni od uporabnikovih vnosov. Aplikacija
 - **Asociacija** (polna črta): Vsak `Strosek` pripada natanko eni `Kategoriji` (`1`), ena kategorija pa ima lahko nič ali več stroškov (`0..*`).
 - **Odvisnost** (črtkana črta s puščico): `Prijava` uporabi podatke `Uporabnika` za preverjanje prijave. `Statistika` in `Izvoz` uporabljata podatke iz razreda `Strosek`, vendar stroškov ne hranita.
 
+---
+
 ## 11. Testiranje
 Dodana je mapa `testiranje/` s poročilom o testiranju (`porocilo_testiranja.md`).
 Unit testi so v mapi `backend/stroski/stroski/src/test/java/si/faks/stroski/`.
@@ -435,3 +437,9 @@ Zaženemo jih v IntelliJ (desni klik na testni razred → Run) ali z ukazom `./m
 Unit testi (npr. `KategorijaServiceTest`) ne potrebujejo baze, ker uporabljajo Mockito. Privzeti test `StroskiApplicationTests` zažene celotno aplikacijo, zato mora biti PostgreSQL zagnan.
 Razred `MesecniProracunServiceTest` vsebuje 4 unit teste za nastavitev in spremembo mesečnega proračuna, izračun preseganja ter neveljaven mesec.
 Opisi testov, odgovorni člani in rezultati so navedeni v [poročilu o testiranju](testiranje/porocilo_testiranja.md).
+
+---
+
+## 12. Scrum – Vaja 10
+
+Uporabniška zgodba, sprejemni kriteriji, razdelitev nalog, ocene in spremljanje razvoja so zapisani v [Scrum dokumentaciji](docs/scrum_v1.md).
