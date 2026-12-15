@@ -7,6 +7,7 @@ import Statistika from './Statistika';
 import PonavljajociStroski from './PonavljajociStroski';
 import Kategorije from './Kategorije';
 import IzbiraKategorije from './IzbiraKategorije';
+import PrimerjavaObdobja from './PrimerjavaObdobja';
 
 function App() {
   const [stroski, setStroski] = useState([]);
@@ -226,6 +227,7 @@ function App() {
               </button>
 
               {prikaziStatistiko && <Statistika stroski={stroski} />}
+              {prikaziStatistiko && <PrimerjavaObdobja />}
               <MesecniProracun stroski={stroski} />
 
               {/* Obrazec za vnos in urejanje */}
